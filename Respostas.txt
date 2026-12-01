@@ -1,0 +1,52 @@
+========================================
+PARTE 1 - APIS E BANCO DE DADOS
+========================================
+
+1. O que é uma API REST? Cite os 4 métodos HTTP usados no CRUD de clientes e explique o que cada um faz.
+
+Uma API REST permite a comunicação entre sistemas por meio de requisições HTTP. GET lista ou consulta dados; POST cria um registro; PUT atualiza um registro; DELETE remove um registro.
+
+2. Qual é a diferença entre guardar dados no localStorage e guardar dados em um banco de dados no servidor, como o SQLite usado aqui?
+
+O localStorage armazena os dados apenas no navegador do usuário. Já o banco de dados no servidor centraliza as informações, permitindo que diferentes usuários acessem os mesmos dados.
+
+3. O que significa dizer que o campo id_cliente é PRIMARY KEY AUTOINCREMENT?
+
+Significa que id_cliente é a chave primária da tabela, identifica cada cliente de forma única e recebe um número automaticamente a cada novo cadastro.
+
+4. Na tabela clientes, alguns campos são NOT NULL e outros não. O que isso significa, e por que raca e cor não possuem essa restrição?
+
+NOT NULL indica que o campo é obrigatório e não pode ficar vazio. Os campos raca e cor são opcionais porque essas informações podem não ser conhecidas ou não serem necessárias no cadastro.
+
+5. Qual comando SQL é usado para buscar todos os registros de uma tabela? E qual é usado para apagar um registro específico?
+
+SELECT * FROM nome_da_tabela busca todos os registros. DELETE FROM nome_da_tabela WHERE id = ? apaga um registro específico.
+
+6. Por que as rotas usam ? no lugar de montar a string SQL diretamente com os valores digitados pelo usuário? Que ataque isso evita?
+
+O ? é um placeholder que separa os valores do comando SQL. Isso evita que dados digitados sejam interpretados como comandos, prevenindo ataques de SQL Injection.
+
+7. Se você abrir http://localhost:3001/api/clientes diretamente no navegador (com a API rodando), o que deve aparecer na tela? Por quê?
+
+Deve aparecer uma resposta em formato JSON com a lista de clientes cadastrados, pois esse endereço executa a rota GET /api/clientes, que consulta os dados no banco e os retorna pela API.
+
+
+========================================
+PARTE 2 - REACT
+========================================
+
+1. Qual problema o React resolve, comparado a manipular a página só com document.querySelector e innerHTML?
+
+O React facilita a criação e a atualização de interfaces. Em vez de manipular o HTML diretamente, organiza a página em componentes e atualiza a tela conforme os dados mudam.
+
+2. O que é um componente em React? Dê dois exemplos de componentes usados no projeto Petshop.
+
+Um componente é uma parte reutilizável da interface, geralmente criada como uma função que retorna JSX. Dois exemplos são ClienteForm e ClienteList.
+
+3. O que significa dizer que o projeto é uma Single Page Application (SPA)? Qual biblioteca é responsável por isso aqui?
+
+Significa que a aplicação atualiza o conteúdo sem precisar recarregar a página inteira. No projeto, o React Router é responsável por controlar as rotas.
+
+4. O arquivo src/api/clientes.js usa fetch para conversar com a API. Isso é parecido com o que você já fez em qual(is) aula(s) anteriores? O que muda?
+
+É parecido com o que foi feito nas aulas 13 e 14, usando fetch para buscar dados de uma API. A diferença é que, neste projeto, o fetch se comunica com uma API própria, desenvolvida com Node.js e Express, que acessa o banco de dados SQLite.
